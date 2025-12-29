@@ -1,0 +1,117 @@
+{
+	"info": {
+		"name": "Fuel Route Optimization API",
+		"description": "API for optimizing routes with fuel stops",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Route Optimization - Coordinates",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/api/route/?start=40.7128,-74.0060&finish=34.0522,-118.2437",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"route",
+						""
+					],
+					"query": [
+						{
+							"key": "start",
+							"value": "40.7128,-74.0060",
+							"description": "New York, NY coordinates"
+						},
+						{
+							"key": "finish",
+							"value": "34.0522,-118.2437",
+							"description": "Los Angeles, CA coordinates"
+						}
+					]
+				},
+				"description": "Get optimized route with fuel stops using coordinates"
+			}
+		},
+		{
+			"name": "Route Optimization - With Custom Range",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/api/route/?start=40.7128,-74.0060&finish=34.0522,-118.2437&max_range=400&mpg=12",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"route",
+						""
+					],
+					"query": [
+						{
+							"key": "start",
+							"value": "40.7128,-74.0060"
+						},
+						{
+							"key": "finish",
+							"value": "34.0522,-118.2437"
+						},
+						{
+							"key": "max_range",
+							"value": "400",
+							"description": "Vehicle range in miles"
+						},
+						{
+							"key": "mpg",
+							"value": "12",
+							"description": "Miles per gallon"
+						}
+					]
+				},
+				"description": "Get optimized route with custom vehicle specifications"
+			}
+		},
+		{
+			"name": "Route Optimization - Short Route",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/api/route/?start=40.7128,-74.0060&finish=40.7589,-73.9851",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"route",
+						""
+					],
+					"query": [
+						{
+							"key": "start",
+							"value": "40.7128,-74.0060",
+							"description": "New York, NY"
+						},
+						{
+							"key": "finish",
+							"value": "40.7589,-73.9851",
+							"description": "Times Square, NY"
+						}
+					]
+				},
+				"description": "Short route that may not need fuel stops"
+			}
+		}
+	]
+}
+
